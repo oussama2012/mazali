@@ -1,10 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from '../context/LangContext';
 
 const PackFemme = () => {
+  const { lang } = useLang();
+  const isAr = lang === 'ar';
   const handleOrderNow = () => {
-    const fragrances = "Les Belles Paradises, Miami Blossom, Gucci Flora";
-    const message = encodeURIComponent(`Bonjour, I would like to order:\nPack: Pack Femme\nFragrances: ${fragrances}`);
+    const fragrances = "Taj, Mon Paris, Miss Dior, L’interdit, Coco mademoiselle";
+    const message = encodeURIComponent(
+      isAr
+        ? `مرحبا، أود طلب:\nالباقة: باقة النساء\nالعطور: ${fragrances}`
+        : `Bonjour, I would like to order:\nPack: Pack Femme\nFragrances: ${fragrances}`
+    );
     window.open(`https://wa.me/212655561692?text=${message}`, '_blank');
   };
 
@@ -29,8 +36,8 @@ const PackFemme = () => {
             <div className="relative z-10">
               <img 
                 src="/pack femme.jpg" 
-                alt="Pack Femme" 
-                className="w-full h-96 object-cover rounded-lg shadow-lg"
+                alt="Pack Femme"
+                className="w-full rounded-lg shadow-2xl"
               />
             </div>
             
@@ -66,7 +73,7 @@ const PackFemme = () => {
               viewport={{ once: true }}
               className="text-4xl md:text-5xl font-serif font-bold text-luxury-dark"
             >
-              Pack Femme
+              {isAr ? 'باقة النساء' : 'Pack Femme'}
             </motion.h2>
             
             <motion.p
@@ -76,36 +83,43 @@ const PackFemme = () => {
               viewport={{ once: true }}
               className="text-lg text-gray-700 leading-relaxed"
             >
-              Une collection féminine d'exception qui célèbre la grâce et l'élégance. Trois fragrances 
-              délicates et raffinées, créées pour révéler votre féminité avec subtilité et sophistication. 
-              Chaque parfum raconte une histoire unique de beauté intemporelle.
+              {isAr
+                ? 'مجموعة نسائية استثنائية تحتفي بالأنوثة والأناقة. ثلاث عطور رقيقة وفاخرة تكشف أنوثتك برقيّ وتميّز. كل عطر يحكي قصة جمال خالدة.'
+                : "Une collection féminine d'exception qui célèbre la grâce et l'élégance. Trois fragrances délicates et raffinées, créées pour révéler votre féminité avec subtilité et sophistication. Chaque parfum raconte une histoire unique de beauté intemporelle."}
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
               viewport={{ once: true }}
               className="space-y-3"
             >
               <h3 className="text-xl font-serif font-semibold text-luxury-gold mb-4">
-                Fragrances Incluses:
-              </h3>
-              <div className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
-                  <span className="text-gray-700">Les Belles Paradises - Évasion tropicale</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
-                  <span className="text-gray-700">Miami Blossom - Fraîcheur ensoleillée</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
-                  <span className="text-gray-700">Gucci Flora - Élégance florale</span>
-                </div>
+              {isAr ? 'العطور المتضمنة:' : 'Fragrances Incluses:'}
+            </h3>
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3">
+                <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
+                <span className="text-gray-700">Taj - {isAr ? 'أناقة فاخرة' : 'Élégance raffinée'}</span>
               </div>
-            </motion.div>
+              <div className="flex items-center space-x-3">
+                <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
+                <span className="text-gray-700">Mon Paris - {isAr ? 'رومانسية باريسية' : 'Romance parisienne'}</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
+                <span className="text-gray-700">Miss Dior - {isAr ? 'أنوثة رقيقة' : 'Féminité délicate'}</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
+                <span className="text-gray-700">L’interdit - {isAr ? 'تألّق جريء' : 'Éclat audacieux'}</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
+                <span className="text-gray-700">Coco mademoiselle - {isAr ? 'أناقة خالدة' : 'Élégance intemporelle'}</span>
+              </div>
+            </div>
+          </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -114,20 +128,19 @@ const PackFemme = () => {
               viewport={{ once: true }}
               className="flex items-center space-x-4"
             >
-              <span className="text-3xl font-serif font-bold text-luxury-gold">180 DH</span>
+              <span className="text-3xl font-serif font-bold text-luxury-gold">129 DH</span>
             </motion.div>
 
             <motion.button
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              viewport={{ once: true }}
               onClick={handleOrderNow}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="btn-primary hover:shadow-xl transform transition-all duration-300"
             >
-              Commander Maintenant
+              {isAr ? 'اطلب الآن' : 'Commander Maintenant'}
             </motion.button>
           </motion.div>
         </motion.div>

@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from '../context/LangContext';
 
 const ContactUs = () => {
+  const { lang } = useLang();
+  const isAr = lang === 'ar';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -20,7 +23,9 @@ const ContactUs = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const message = encodeURIComponent(
-      `Nouveau message de contact:\n\nNom: ${formData.name}\nEmail: ${formData.email}\nTéléphone: ${formData.phone}\nSujet: ${formData.subject}\n\nMessage:\n${formData.message}`
+      isAr
+        ? `رسالة اتصال جديدة:\n\nالاسم: ${formData.name}\nالبريد الإلكتروني: ${formData.email}\nالهاتف: ${formData.phone}\nالموضوع: ${formData.subject}\n\nالرسالة:\n${formData.message}`
+        : `Nouveau message de contact:\n\nNom: ${formData.name}\nEmail: ${formData.email}\nTéléphone: ${formData.phone}\nSujet: ${formData.subject}\n\nMessage:\n${formData.message}`
     );
     window.open(`https://wa.me/212655561692?text=${message}`, '_blank');
   };
@@ -37,11 +42,12 @@ const ContactUs = () => {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
-            Contactez-Nous
+            {isAr ? 'اتصل بنا' : 'Contactez-Nous'}
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Nous sommes là pour vous aider. N'hésitez pas à nous contacter pour toute question 
-            concernant nos fragrances ou pour un conseil personnalisé.
+            {isAr
+              ? 'نحن هنا لمساعدتك. لا تتردد في الاتصال بنا لأي استفسار بخصوص عطورنا أو للحصول على استشارة مخصصة.'
+              : "Nous sommes là pour vous aider. N'hésitez pas à nous contacter pour toute question concernant nos fragrances ou pour un conseil personnalisé."}
           </p>
         </motion.div>
 
@@ -55,14 +61,14 @@ const ContactUs = () => {
             className="bg-white rounded-lg shadow-xl p-8"
           >
             <h2 className="text-2xl font-serif font-semibold text-luxury-dark mb-6">
-              Envoyez-nous un message
+              {isAr ? 'أرسل لنا رسالة' : 'Envoyez-nous un message'}
             </h2>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Nom complet *
+                    {isAr ? 'الاسم الكامل *' : 'Nom complet *'}
                   </label>
                   <input
                     type="text"
@@ -71,12 +77,12 @@ const ContactUs = () => {
                     onChange={handleInputChange}
                     required
                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-luxury-gold focus:outline-none transition-colors duration-300"
-                    placeholder="Votre nom"
+                    placeholder={isAr ? 'اسمك' : 'Votre nom'}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email *
+                    {isAr ? 'البريد الإلكتروني *' : 'Email *'}
                   </label>
                   <input
                     type="email"
@@ -85,7 +91,7 @@ const ContactUs = () => {
                     onChange={handleInputChange}
                     required
                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-luxury-gold focus:outline-none transition-colors duration-300"
-                    placeholder="votre@email.com"
+                    placeholder={isAr ? 'بريدك الإلكتروني' : 'votre@email.com'}
                   />
                 </div>
               </div>
@@ -93,7 +99,7 @@ const ContactUs = () => {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Téléphone
+                    {isAr ? 'الهاتف' : 'Téléphone'}
                   </label>
                   <input
                     type="tel"
@@ -101,12 +107,12 @@ const ContactUs = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-luxury-gold focus:outline-none transition-colors duration-300"
-                    placeholder="+212 6XX XXX XXX"
+                    placeholder={isAr ? '+212 6XX XXX XXX' : '+212 6XX XXX XXX'}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Sujet *
+                    {isAr ? 'الموضوع *' : 'Sujet *'}
                   </label>
                   <select
                     name="subject"
@@ -115,19 +121,19 @@ const ContactUs = () => {
                     required
                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-luxury-gold focus:outline-none transition-colors duration-300"
                   >
-                    <option value="">Choisir un sujet</option>
-                    <option value="Commande">Commande</option>
-                    <option value="Conseil personnalisé">Conseil personnalisé</option>
-                    <option value="Information produit">Information produit</option>
-                    <option value="Service client">Service client</option>
-                    <option value="Autre">Autre</option>
+                    <option value="">{isAr ? 'اختر موضوعاً' : 'Choisir un sujet'}</option>
+                    <option value="Commande">{isAr ? 'طلب' : 'Commande'}</option>
+                    <option value="Conseil personnalisé">{isAr ? 'استشارة مخصصة' : 'Conseil personnalisé'}</option>
+                    <option value="Information produit">{isAr ? 'معلومات عن المنتج' : 'Information produit'}</option>
+                    <option value="Service client">{isAr ? 'خدمة العملاء' : 'Service client'}</option>
+                    <option value="Autre">{isAr ? 'آخر' : 'Autre'}</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Message *
+                  {isAr ? 'الرسالة *' : 'Message *'}
                 </label>
                 <textarea
                   name="message"
@@ -136,7 +142,7 @@ const ContactUs = () => {
                   required
                   rows="5"
                   className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-luxury-gold focus:outline-none transition-colors duration-300"
-                  placeholder="Décrivez votre demande..."
+                  placeholder={isAr ? 'صف طلبك...' : 'Décrivez votre demande...'}
                 ></textarea>
               </div>
 
@@ -146,7 +152,7 @@ const ContactUs = () => {
                 whileTap={{ scale: 0.98 }}
                 className="w-full btn-primary hover:shadow-xl transform transition-all duration-300"
               >
-                Envoyer le message
+                {isAr ? 'إرسال الرسالة' : 'Envoyer le message'}
               </motion.button>
             </form>
           </motion.div>
@@ -161,7 +167,7 @@ const ContactUs = () => {
           >
             <div className="bg-white rounded-lg shadow-xl p-8">
               <h2 className="text-2xl font-serif font-semibold text-luxury-dark mb-6">
-                Informations de contact
+                {isAr ? 'معلومات الاتصال' : 'Informations de contact'}
               </h2>
               
               <div className="space-y-6">
@@ -172,9 +178,9 @@ const ContactUs = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-luxury-dark mb-1">Téléphone</h3>
+                    <h3 className="text-lg font-semibold text-luxury-dark mb-1">{isAr ? 'الهاتف' : 'Téléphone'}</h3>
                     <p className="text-gray-600">+212 655 561 692</p>
-                    <p className="text-sm text-gray-500">Lun - Sam: 9h00 - 19h00</p>
+                    <p className="text-sm text-gray-500">{isAr ? 'الإثنين - السبت: 09:00 - 19:00' : 'Lun - Sam: 9h00 - 19h00'}</p>
                   </div>
                 </div>
 
@@ -185,8 +191,8 @@ const ContactUs = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-luxury-dark mb-1">Email</h3>
-                    <p className="text-gray-600">contact@mamounparfums.ma</p>
+                    <h3 className="text-lg font-semibold text-luxury-dark mb-1">{isAr ? 'البريد الإلكتروني' : 'Email'}</h3>
+                    <p className="text-gray-600">contact@mazaliparfums.ma</p>
                     <p className="text-sm text-gray-500">Réponse sous 24h</p>
                   </div>
                 </div>
@@ -198,16 +204,16 @@ const ContactUs = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-luxury-dark mb-1">Instagram</h3>
+                    <h3 className="text-lg font-semibold text-luxury-dark mb-1">{isAr ? 'إنستغرام' : 'Instagram'}</h3>
                     <a 
-                      href="https://www.instagram.com/mamoun.parfums/" 
+                      href="https://www.instagram.com/mazali_parfums/" 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="text-luxury-gold hover:text-luxury-dark transition-colors duration-300"
                     >
-                      @mamoun.parfums
+                      @mazali_parfums
                     </a>
-                    <p className="text-sm text-gray-500">Suivez nos actualités</p>
+                    <p className="text-sm text-gray-500">{isAr ? 'تابع أحدث أخبارنا' : 'Suivez nos actualités'}</p>
                   </div>
                 </div>
 
@@ -218,7 +224,7 @@ const ContactUs = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-luxury-dark mb-1">WhatsApp</h3>
+                    <h3 className="text-lg font-semibold text-luxury-dark mb-1">{isAr ? 'واتساب' : 'WhatsApp'}</h3>
                     <a 
                       href="https://wa.me/212655561692" 
                       target="_blank" 
@@ -227,7 +233,7 @@ const ContactUs = () => {
                     >
                       +212 655 561 692
                     </a>
-                    <p className="text-sm text-gray-500">Réponse rapide</p>
+                    <p className="text-sm text-gray-500">{isAr ? 'رد سريع' : 'Réponse rapide'}</p>
                   </div>
                 </div>
               </div>
@@ -236,21 +242,21 @@ const ContactUs = () => {
             {/* FAQ Section */}
             <div className="bg-white rounded-lg shadow-xl p-8">
               <h2 className="text-2xl font-serif font-semibold text-luxury-dark mb-6">
-                Questions fréquentes
+                {isAr ? 'الأسئلة الشائعة' : 'Questions fréquentes'}
               </h2>
               
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-semibold text-luxury-dark mb-2">Livraison</h3>
-                  <p className="text-gray-600 text-sm">Livraison gratuite à partir de 300 DH</p>
+                  <h3 className="font-semibold text-luxury-dark mb-2">{isAr ? 'التوصيل' : 'Livraison'}</h3>
+                  <p className="text-gray-600 text-sm">{isAr ? 'توصيل مجاني ابتداءً من 300 درهم' : 'Livraison gratuite à partir de 300 DH'}</p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-luxury-dark mb-2">Paiement</h3>
-                  <p className="text-gray-600 text-sm">Paiement à la livraison ou par virement</p>
+                  <h3 className="font-semibold text-luxury-dark mb-2">{isAr ? 'الدفع' : 'Paiement'}</h3>
+                  <p className="text-gray-600 text-sm">{isAr ? 'الدفع عند التسليم أو عن طريق التحويل' : 'Paiement à la livraison ou par virement'}</p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-luxury-dark mb-2">Conseil personnalisé</h3>
-                  <p className="text-gray-600 text-sm">Consultation gratuite pour choisir votre fragrance</p>
+                  <h3 className="font-semibold text-luxury-dark mb-2">{isAr ? 'استشارة مخصصة' : 'Conseil personnalisé'}</h3>
+                  <p className="text-gray-600 text-sm">{isAr ? 'استشارة مجانية لاختيار عطرك' : 'Consultation gratuite pour choisir votre fragrance'}</p>
                 </div>
               </div>
             </div>

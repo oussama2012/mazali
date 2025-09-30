@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from '../context/LangContext';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { lang, setLang, t } = useLang();
 
   return (
     <motion.header 
@@ -14,30 +16,41 @@ const Header = () => {
       <div className="container-max section-padding">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-          <div className="flex-shrink-0">
-            <h1 className="text-2xl md:text-3xl font-serif font-bold text-luxury-dark">
-              Mamoun Parfums
-            </h1>
+          <div className="flex-shrink-0 flex items-center">
+            <img
+              src="/logo.jpg"
+              alt="Mazali Parfums logo"
+              className="h-14 w-14 object-contain"
+            />
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center gap-8">
             <a href="#home" className="text-gray-700 hover:text-luxury-gold transition-colors duration-300 font-medium">
-              Accueil
+              {t('home')}
             </a>
             <a href="#packs" className="text-gray-700 hover:text-luxury-gold transition-colors duration-300 font-medium">
-              Nos Packs
+              {t('packs')}
             </a>
             <a href="#about" className="text-gray-700 hover:text-luxury-gold transition-colors duration-300 font-medium">
-              À Propos
+              {t('about')}
             </a>
             <a href="#contact" className="text-gray-700 hover:text-luxury-gold transition-colors duration-300 font-medium">
-              Contact
+              {t('contact')}
             </a>
           </nav>
 
           {/* Icons */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-4">
+            {/* Language Toggle */}
+            <button
+              onClick={() => setLang(lang === 'fr' ? 'ar' : 'fr')}
+              className="px-3 py-1 border border-gray-300 rounded-md text-sm hover:border-luxury-gold transition-colors duration-300"
+              title="Change language"
+            >
+              {lang === 'fr' ? 'AR' : 'FR'}
+            </button>
+
             {/* Search Icon */}
             <button className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-300">
               <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -77,16 +90,16 @@ const Header = () => {
           >
             <div className="flex flex-col space-y-4">
               <a href="#home" className="text-gray-700 hover:text-luxury-gold transition-colors duration-300 font-medium">
-                Accueil
+                {t('home')}
               </a>
               <a href="#packs" className="text-gray-700 hover:text-luxury-gold transition-colors duration-300 font-medium">
-                Nos Packs
+                {t('packs')}
               </a>
               <a href="#about" className="text-gray-700 hover:text-luxury-gold transition-colors duration-300 font-medium">
-                À Propos
+                {t('about')}
               </a>
               <a href="#contact" className="text-gray-700 hover:text-luxury-gold transition-colors duration-300 font-medium">
-                Contact
+                {t('contact')}
               </a>
             </div>
           </motion.nav>

@@ -1,54 +1,61 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from '../context/LangContext';
 
 const ShopFragrances = () => {
+  const { lang } = useLang();
+  const isAr = lang === 'ar';
   const fragrances = [
     {
       id: 1,
       name: "L'Art de Vivre",
       price: "€75.00",
-      image: "/pic 3.jpg",
-      description: "A sophisticated blend embodying the art of living"
+      image: "/pic 3.png",
+      description: isAr ? 'تركيبة راقية تجسّد فن العيش' : 'A sophisticated blend embodying the art of living'
     },
     {
       id: 2,
       name: "Essence Royale",
       price: "€68.00",
-      image: "/pic 4.jpg",
-      description: "Royal essence with luxurious undertones"
+      image: "/pic 4.png",
+      description: isAr ? 'جوهر ملكي بلمسات فاخرة' : 'Royal essence with luxurious undertones'
     },
     {
       id: 3,
       name: "Amber Nights",
       price: "€89.00",
       image: "https://images.unsplash.com/photo-1563170351-be82bc888aa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
-      description: "Warm amber with exotic spices"
+      description: isAr ? 'عنبر دافئ مع توابل فاخرة' : 'Warm amber with exotic spices'
     },
     {
       id: 4,
       name: "Ocean Breeze",
       price: "€72.00",
       image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
-      description: "Aquatic freshness with marine notes"
+      description: isAr ? 'انتعاش بحري مع نوتات محيطية' : 'Aquatic freshness with marine notes'
     },
     {
       id: 5,
       name: "Golden Oud",
       price: "€125.00",
       image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
-      description: "Luxurious oud with golden accents"
+      description: isAr ? 'عود فاخر بلمسات ذهبية' : 'Luxurious oud with golden accents'
     },
     {
       id: 6,
       name: "Vanilla Silk",
       price: "€65.00",
       image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
-      description: "Creamy vanilla with silk undertones"
+      description: isAr ? 'فانيلا كريمية بلمسات حريرية' : 'Creamy vanilla with silk undertones'
     }
   ];
 
   const handleProductClick = (product) => {
-    const message = encodeURIComponent(`Bonjour, I would like to order:\nFragrance: ${product.name}\nPrice: ${product.price}`);
+    const message = encodeURIComponent(
+      isAr
+        ? `مرحباً، أود الطلب:\nالعطر: ${product.name}\nالثمن: ${product.price}`
+        : `Bonjour, I would like to order:\nFragrance: ${product.name}\nPrice: ${product.price}`
+    );
     window.open(`https://wa.me/212655561692?text=${message}`, '_blank');
   };
 
@@ -63,11 +70,12 @@ const ShopFragrances = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
-            Shop Our Fragrances
+            {isAr ? 'تسوّق عطورنا' : 'Shop Our Fragrances'}
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Explore our curated collection of premium fragrances, each crafted with 
-            the finest ingredients to create your perfect signature scent.
+            {isAr
+              ? 'استكشف تشكيلتنا المختارة من العطور الفاخرة، المصنوعة من أفضل المكوّنات لتبتكر عطرك المميز.'
+              : 'Explore our curated collection of premium fragrances, each crafted with the finest ingredients to create your perfect signature scent.'}
           </p>
         </motion.div>
 
@@ -94,7 +102,7 @@ const ShopFragrances = () => {
                   {/* Quick View Button */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <button className="btn-primary transform scale-90 group-hover:scale-100 transition-transform duration-300">
-                      Quick View
+                      {isAr ? 'نظرة سريعة' : 'Quick View'}
                     </button>
                   </div>
                 </div>
@@ -134,7 +142,7 @@ const ShopFragrances = () => {
           className="text-center mt-12"
         >
           <button className="btn-secondary hover:scale-105 transform transition-all duration-300">
-            View All Fragrances
+            {isAr ? 'عرض جميع العطور' : 'View All Fragrances'}
           </button>
         </motion.div>
       </div>

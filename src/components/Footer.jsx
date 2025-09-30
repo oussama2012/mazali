@@ -1,7 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from '../context/LangContext';
 
 const Footer = () => {
+  const { lang } = useLang();
+  const isAr = lang === 'ar';
   return (
     <footer className="bg-luxury-dark text-white">
       <div className="container-max section-padding">
@@ -16,14 +19,15 @@ const Footer = () => {
               className="space-y-4"
             >
               <h3 className="text-2xl font-serif font-bold text-luxury-gold">
-                Mamoun Parfums
+                Mazali Parfums
               </h3>
               <p className="text-gray-300 leading-relaxed">
-                L'art de la parfumerie française depuis 1985. Créateur de fragrances 
-                d'exception pour une clientèle raffinée.
+                {isAr
+                  ? 'فن العطور الفرنسي منذ عام 1985. مبتكر روائح استثنائية لعملاء ذوي ذوق رفيع.'
+                  : "L'art de la parfumerie française depuis 1985. Créateur de fragrances d'exception pour une clientèle raffinée."}
               </p>
               <div className="flex space-x-4">
-                <a href="https://www.instagram.com/mamoun.parfums/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-luxury-gold transition-colors duration-300">
+                <a href="https://www.instagram.com/mazali_parfums/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-luxury-gold transition-colors duration-300">
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.40s-.644-1.44-1.439-1.44z"/>
                   </svg>
@@ -45,14 +49,14 @@ const Footer = () => {
               className="space-y-4"
             >
               <h4 className="text-lg font-serif font-semibold text-luxury-gold">
-                Catégories
+                {isAr ? 'الفئات' : 'Catégories'}
               </h4>
               <ul className="space-y-2">
-                <li><a href="#fragrances" className="text-gray-300 hover:text-white transition-colors duration-300">Fragrances</a></li>
-                <li><a href="#bath-body" className="text-gray-300 hover:text-white transition-colors duration-300">Bath & Body</a></li>
-                <li><a href="#candles" className="text-gray-300 hover:text-white transition-colors duration-300">Bougies</a></li>
-                <li><a href="#best-sellers" className="text-gray-300 hover:text-white transition-colors duration-300">Meilleures Ventes</a></li>
-                <li><a href="#packs" className="text-gray-300 hover:text-white transition-colors duration-300">Packs Spéciaux</a></li>
+                <li><a href="#fragrances" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'العطور' : 'Fragrances'}</a></li>
+                <li><a href="#bath-body" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'العناية والجسم' : 'Bath & Body'}</a></li>
+                <li><a href="#candles" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'الشموع' : 'Bougies'}</a></li>
+                <li><a href="#best-sellers" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'الأكثر مبيعاً' : 'Meilleures Ventes'}</a></li>
+                <li><a href="#packs" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'باقات خاصة' : 'Packs Spéciaux'}</a></li>
               </ul>
             </motion.div>
 
@@ -65,14 +69,14 @@ const Footer = () => {
               className="space-y-4"
             >
               <h4 className="text-lg font-serif font-semibold text-luxury-gold">
-                Service Client
+                {isAr ? 'خدمة العملاء' : 'Service Client'}
               </h4>
               <ul className="space-y-2">
-                <li><a href="#contact" className="text-gray-300 hover:text-white transition-colors duration-300">Nous Contacter</a></li>
-                <li><a href="#shipping" className="text-gray-300 hover:text-white transition-colors duration-300">Livraison</a></li>
-                <li><a href="#returns" className="text-gray-300 hover:text-white transition-colors duration-300">Retours</a></li>
-                <li><a href="#faq" className="text-gray-300 hover:text-white transition-colors duration-300">FAQ</a></li>
-                <li><a href="#size-guide" className="text-gray-300 hover:text-white transition-colors duration-300">Guide des Tailles</a></li>
+                <li><a href="#contact" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'اتصل بنا' : 'Nous Contacter'}</a></li>
+                <li><a href="#shipping" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'التوصيل' : 'Livraison'}</a></li>
+                <li><a href="#returns" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'المرتجعات' : 'Retours'}</a></li>
+                <li><a href="#faq" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'الأسئلة الشائعة' : 'FAQ'}</a></li>
+                <li><a href="#size-guide" className="text-gray-300 hover:text-white transition-colors duration-300">{isAr ? 'دليل المقاسات' : 'Guide des Tailles'}</a></li>
               </ul>
             </motion.div>
 
@@ -85,7 +89,7 @@ const Footer = () => {
               className="space-y-4"
             >
               <h4 className="text-lg font-serif font-semibold text-luxury-gold">
-                Contact
+                {isAr ? 'التواصل' : 'Contact'}
               </h4>
               <div className="space-y-3">
                 <div className="flex items-start space-x-3">
@@ -108,7 +112,7 @@ const Footer = () => {
                   <svg className="w-5 h-5 text-luxury-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  <span className="text-gray-300 text-sm">contact@mamounparfums.fr</span>
+                  <span className="text-gray-300 text-sm">contact@mazaliparfums.fr</span>
                 </div>
               </div>
             </motion.div>
@@ -125,17 +129,17 @@ const Footer = () => {
         >
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-gray-400 text-sm">
-              © 2024 Mamoun Parfums. Tous droits réservés.
+              {isAr ? '© 2024 مزالي للعطور. جميع الحقوق محفوظة.' : '© 2024 Mazali Parfums. Tous droits réservés.'}
             </div>
             <div className="flex space-x-6 text-sm">
               <a href="#privacy" className="text-gray-400 hover:text-white transition-colors duration-300">
-                Politique de Confidentialité
+                {isAr ? 'سياسة الخصوصية' : 'Politique de Confidentialité'}
               </a>
               <a href="#terms" className="text-gray-400 hover:text-white transition-colors duration-300">
-                Conditions d'Utilisation
+                {isAr ? 'شروط الاستخدام' : "Conditions d'Utilisation"}
               </a>
               <a href="#cookies" className="text-gray-400 hover:text-white transition-colors duration-300">
-                Cookies
+                {isAr ? 'ملفات تعريف الارتباط' : 'Cookies'}
               </a>
             </div>
           </div>

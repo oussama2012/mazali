@@ -1,10 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from '../context/LangContext';
 
 const PackHomme = () => {
+  const { lang } = useLang();
+  const isAr = lang === 'ar';
   const handleOrderNow = () => {
-    const fragrances = "Eros, One Million, Le Beau";
-    const message = encodeURIComponent(`Bonjour, I would like to order:\nPack: Pack Homme\nFragrances: ${fragrances}`);
+    const fragrances = "Sauvage, Ultra male, Bleu de Chanel, One million, Stronger with you";
+    const message = encodeURIComponent(
+      isAr
+        ? `مرحبا، أود طلب:\nالباقة: باقة الرجال\nالعطور: ${fragrances}`
+        : `Bonjour, I would like to order:\nPack: Pack Homme\nFragrances: ${fragrances}`
+    );
     window.open(`https://wa.me/212655561692?text=${message}`, '_blank');
   };
 
@@ -33,7 +40,7 @@ const PackHomme = () => {
               viewport={{ once: true }}
               className="text-4xl md:text-5xl font-serif font-bold text-luxury-dark"
             >
-              Pack Homme
+              {isAr ? 'باقة الرجال' : 'Pack Homme'}
             </motion.h2>
             
             <motion.p
@@ -43,9 +50,9 @@ const PackHomme = () => {
               viewport={{ once: true }}
               className="text-lg text-gray-700 leading-relaxed"
             >
-              Découvrez notre collection masculine exclusive, une sélection raffinée de trois fragrances 
-              qui incarnent l'élégance et la sophistication moderne. Chaque parfum a été soigneusement 
-              choisi pour révéler différentes facettes de votre personnalité.
+              {isAr
+                ? 'اكتشف مجموعتنا الرجالية الحصرية: اختيار راقٍ من ثلاث عطور تجسّد الأناقة والرقيّ العصري. تم اختيار كل عطر بعناية ليُظهر جوانب مختلفة من شخصيتك.'
+                : "Découvrez notre collection masculine exclusive, une sélection raffinée de trois fragrances qui incarnent l'élégance et la sophistication moderne. Chaque parfum a été soigneusement choisi pour révéler différentes facettes de votre personnalité."}
             </motion.p>
 
             <motion.div
@@ -56,20 +63,28 @@ const PackHomme = () => {
               className="space-y-3"
             >
               <h3 className="text-xl font-serif font-semibold text-luxury-gold mb-4">
-                Fragrances Incluses:
+                {isAr ? 'العطور المتضمنة:' : 'Fragrances Incluses:'}
               </h3>
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
                   <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
-                  <span className="text-gray-700">Eros - Puissance séductrice</span>
+                  <span className="text-gray-700">Sauvage - {isAr ? 'انتعاش قوي' : 'Fraîcheur intense'}</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
-                  <span className="text-gray-700">One Million - Élégance dorée</span>
+                  <span className="text-gray-700">Ultra male - {isAr ? 'جاذبية قوية' : 'Puissance séductrice'}</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
-                  <span className="text-gray-700">Le Beau - Raffinement moderne</span>
+                  <span className="text-gray-700">Bleu de Chanel - {isAr ? 'أناقة خالدة' : 'Élégance intemporelle'}</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
+                  <span className="text-gray-700">One million - {isAr ? 'أناقة ذهبية' : 'Élégance dorée'}</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-luxury-gold rounded-full"></div>
+                  <span className="text-gray-700">Stronger with you - {isAr ? 'رُقيّ عصري' : 'Raffinement moderne'}</span>
                 </div>
               </div>
             </motion.div>
@@ -81,20 +96,19 @@ const PackHomme = () => {
               viewport={{ once: true }}
               className="flex items-center space-x-4"
             >
-              <span className="text-3xl font-serif font-bold text-luxury-gold">180 DH</span>
+              <span className="text-3xl font-serif font-bold text-luxury-gold">129 DH</span>
             </motion.div>
 
             <motion.button
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              viewport={{ once: true }}
               onClick={handleOrderNow}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="btn-primary hover:shadow-xl transform transition-all duration-300"
             >
-              Commander Maintenant
+              {isAr ? 'اطلب الآن' : 'Commander Maintenant'}
             </motion.button>
           </motion.div>
 
